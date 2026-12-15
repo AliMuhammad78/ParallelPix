@@ -10,7 +10,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
 ## Overview  
-
+ 
 ParallelPix is an interactive GPU-accelerated image processing
 platform that demonstrates the practical implementation of
 parallel computing using PyTorch and NVIDIA CUDA.
