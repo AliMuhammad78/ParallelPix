@@ -31,8 +31,7 @@ CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173"
 ]
-
-
+ 
 # ================= IMAGE SETTINGS =================
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
@@ -77,7 +76,8 @@ BENCHMARK_RESOLUTIONS = [
 
 # ================= INITIALIZE DIRECTORIES =================
 
-def initialize_directories():
+
+def initialize_directories(): 
 
     directories = [
         UPLOAD_DIR,
