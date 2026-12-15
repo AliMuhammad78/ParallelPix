@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* ================= THEME ================= */
+
+@theme {
+  --color-primary: #76b900;
+  --color-primary-light: #a3e635;
+  --color-primary-dark: #568900;
+
+  --color-background: #09090b;
+  --color-surface: #111114;
+  --color-surface-light: #18181c;
+
+  --color-border: #27272a;
+
+  --color-cpu: #f59e0b;
+  --color-gpu: #76b900;
+
+  --color-muted: #a1a1aa;
+
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* ================= GLOBAL STYLES ================= */
+
+:root {
+  font-family: var(--font-sans);
+  color: #f4f4f5;
+  background-color: #09090b;
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #76b900;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #76b900;
+  color: #09090b;
+}
+
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #76b900;
+}
+
+
+/* ================= REUSABLE COMPONENTS ================= */
+
+@layer components {
+
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl
+           font-bold tracking-tight;
+  }
+
+  .section-description {
+    @apply text-muted text-base md:text-lg
+           leading-relaxed;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border
+           bg-surface p-6 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:border-primary/50
+           hover:-translate-y-1
+           hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           gap-2 rounded-xl bg-primary px-6 py-3
+           font-semibold text-black
+           transition-all duration-300
+           hover:bg-primary-light;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+           gap-2 rounded-xl border border-border
+           bg-surface px-6 py-3 font-semibold
+           text-white transition-all duration-300
+           hover:border-primary hover:text-primary;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-border
+           bg-background px-4 py-3 text-white
+           outline-none transition-colors
+           placeholder:text-muted
+           focus:border-primary;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2
+           rounded-full border border-primary/20
+           bg-primary/10 px-3 py-1
+           text-xs font-semibold text-primary-light;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/10
+           bg-white/5 backdrop-blur-xl;
+  }
+
+}
+
+
+/* ================= GRADIENTS & BACKGROUNDS ================= */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #76b900,
+    #a3e635,
+    #d9f99d
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-background {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(118, 185, 0, 0.12),
+      transparent 60%
+    ),
+    #09090b;
+}
+
+.grid-background {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+}
+
+.glow-green {
+  box-shadow: 0 0 40px rgba(118, 185, 0, 0.12);
+}
+
+.glow-cpu {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.1);
+}
+
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(118, 185, 0, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(118, 185, 0, 0.3);
+  }
+}
+
+@keyframes scan-line {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out both;
+}
+
+.animate-floating {
+  animation: floating 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+
+/* ================= CHART STYLING ================= */
+
+.recharts-wrapper {
+  font-family: var(--font-sans);
+}
+
+.recharts-cartesian-grid line {
+  stroke: #27272a;
+}
+
+.recharts-default-tooltip {
+  background-color: #18181c !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 12px;
+  color: #f4f4f5;
+}
+
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
