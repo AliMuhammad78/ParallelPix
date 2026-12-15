@@ -9,7 +9,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-## Overview
+## Overview 
 
 ParallelPix is an interactive GPU-accelerated image processing
 platform that demonstrates the practical implementation of
